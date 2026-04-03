@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Docker vs VM: Panduan Mahasiswa</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap');
+        body { font-family: 'Inter', sans-serif; scroll-behavior: smooth; }
+        .comparison-card { transition: all 0.3s ease; }
+        .comparison-card:hover { transform: translateY(-5px); }
+        .step-number { background: #3b82f6; color: white; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: 12px; font-weight: bold; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 bg-white/80 backdrop-blur-md border-b border-slate-200">
+        <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i data-lucide="container" class="text-blue-600 w-8 h-8"></i>
+                <span class="font-bold text-xl tracking-tight text-blue-800">DockerEdu</span>
+            </div>
+            <div class="hidden md:flex gap-8 font-medium text-sm">
+                <a href="#analogi" class="hover:text-blue-600 transition">Analogi</a>
+                <a href="#vm-vs-docker" class="hover:text-blue-600 transition">Docker vs VM</a>
+                <a href="#arsitektur" class="hover:text-blue-600 transition">Arsitektur</a>
+                <a href="#perintah" class="hover:text-blue-600 transition">Perintah</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="pt-32 pb-16 px-4 bg-gradient-to-b from-blue-50 to-slate-50">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 leading-tight">
+                Kenapa Harus <span class="text-blue-600">Docker</span>?
+            </h1>
+            <p class="text-lg text-slate-600 mb-8 leading-relaxed">
+                Dari masalah "di laptop saya jalan, di server kok tidak?" menuju solusi kontainerisasi yang cerdas dan efisien.
+            </p>
+        </div>
+    </header>
+
+    <main class="max-w-6xl mx-auto px-4 space-y-24 pb-24">
+
+        <!-- Section: Analogi Pindahan -->
+        <section id="analogi" class="space-y-12">
+            <div class="text-center">
+                <h2 class="text-3xl font-bold mb-4">Analogi: Membawa Barang</h2>
+                <p class="text-slate-600">Bayangkan Anda sedang pindah kos-kosan.</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <!-- Tradisional -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-red-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i data-lucide="package-x" class="w-24 h-24 text-red-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-red-600 mb-4 flex items-center gap-2">
+                        <i data-lucide="info"></i> Cara Lama (Manual)
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 text-slate-600">
+                            <span class="step-number bg-red-500">1</span>
+                            <span>Membawa baju satu-satu, lalu balik lagi ambil buku, lalu balik lagi ambil panci.</span>
+                        </li>
+                        <li class="flex gap-3 text-slate-600">
+                            <span class="step-number bg-red-500">2</span>
+                            <span>Sampai di tempat baru, Anda harus menata ulang dari nol.</span>
+                        </li>
+                        <li class="flex gap-3 text-slate-600 italic">
+                            "Repot, banyak risiko barang tertinggal (dependensi hilang), dan sangat lambat."
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Docker -->
+                <div class="bg-white p-8 rounded-2xl shadow-sm border border-blue-100 relative overflow-hidden">
+                    <div class="absolute top-0 right-0 p-4 opacity-10">
+                        <i data-lucide="box" class="w-24 h-24 text-blue-600"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-blue-600 mb-4 flex items-center gap-2">
+                        <i data-lucide="check-circle"></i> Cara Docker (Dikemas)
+                    </h3>
+                    <ul class="space-y-4">
+                        <li class="flex gap-3 text-slate-600">
+                            <span class="step-number bg-blue-500">1</span>
+                            <span>Semua barang (aplikasi, library, settingan) dimasukkan ke dalam satu <b>Kardus Standar</b>.</span>
+                        </li>
+                        <li class="flex gap-3 text-slate-600">
+                            <span class="step-number bg-blue-500">2</span>
+                            <span>Kardus ini disegel. Siapapun yang membawanya, isinya tetap utuh dan rapi.</span>
+                        </li>
+                        <li class="flex gap-3 text-slate-600 italic">
+                            "Cukup bawa satu kardus, buka di tempat baru, dan semuanya langsung siap digunakan."
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Perbandingan Komprehensif VM vs Docker -->
+        <section id="vm-vs-docker" class="scroll-mt-20">
+            <div class="text-center mb-12">
+                <h2 class="text-3xl font-bold mb-4">Docker vs Virtual Machine (VM)</h2>
+                <p class="text-slate-600 italic">Mana yang lebih efisien untuk aplikasi modern?</p>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse bg-white rounded-xl shadow-sm overflow-hidden">
+                    <thead>
+                        <tr class="bg-slate-900 text-white">
+                            <th class="p-4">Fitur</th>
+                            <th class="p-4">Virtual Machine (VM)</th>
+                            <th class="p-4 bg-blue-700">Docker (Container)</th>
+                        </tr>
+                    </thead>
+                    <tbody class="text-sm">
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Arsitektur Dasar</td>
+                            <td class="p-4 italic">Hypervisor based</td>
+                            <td class="p-4 bg-blue-50/50 font-medium">Container Engine based</td>
+                        </tr>
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Sistem Operasi</td>
+                            <td class="p-4 text-slate-600">Membawa OS lengkap (Guest OS) untuk setiap VM.</td>
+                            <td class="p-4 bg-blue-50/50 text-slate-800">Berbagi Kernel milik Host OS. Jauh lebih efisien.</td>
+                        </tr>
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Ukuran File</td>
+                            <td class="p-4 text-slate-600">Sangat Besar (Gigabytes).</td>
+                            <td class="p-4 bg-blue-50/50 text-slate-800">Sangat Kecil (Megabytes).</td>
+                        </tr>
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Waktu Booting</td>
+                            <td class="p-4 text-slate-600">Menit (harus booting OS dulu).</td>
+                            <td class="p-4 bg-blue-50/50 text-slate-800">Detik (langsung menjalankan aplikasi).</td>
+                        </tr>
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Penggunaan Resource</td>
+                            <td class="p-4 text-slate-600">RAM/CPU dipesan secara permanen (boros).</td>
+                            <td class="p-4 bg-blue-50/50 text-slate-800">Memakai resource sesuai kebutuhan (irit).</td>
+                        </tr>
+                        <tr class="border-b border-slate-100">
+                            <td class="p-4 font-bold">Isolasi</td>
+                            <td class="p-4 text-slate-600">Isolasi penuh hingga level Hardware.</td>
+                            <td class="p-4 bg-blue-50/50 text-slate-800">Isolasi level proses OS (cukup untuk aplikasi).</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="mt-8 p-6 bg-amber-50 border-l-4 border-amber-400 rounded-r-xl">
+                <div class="flex gap-4">
+                    <i data-lucide="lightbulb" class="text-amber-600 shrink-0"></i>
+                    <p class="text-sm text-amber-900 leading-relaxed">
+                        <b>Kesimpulan Mahasiswa:</b> VM itu seperti membangun <b>Rumah Baru</b> hanya untuk satu penghuni (bawa atap, tembok, lantai sendiri). Sedangkan Docker itu seperti menyewa <b>Kamar Apartemen</b> (berbagi atap dan pipa air yang sama, tapi privasi tetap terjaga).
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Arsitektur Utama -->
+        <section id="arsitektur">
+            <h2 class="text-3xl font-bold mb-12 text-center">Arsitektur "Kardus" Docker</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center">
+                    <div class="bg-blue-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="file-text" class="text-blue-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">1. Dockerfile</h4>
+                    <p class="text-xs text-slate-500">"Daftar barang yang mau dimasukkan ke kardus." (Instruksi teks)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center">
+                    <div class="bg-purple-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="image" class="text-purple-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">2. Docker Image</h4>
+                    <p class="text-xs text-slate-500">"Kardus yang sudah dipacking dan dilakban." (Template siap pakai)</p>
+                </div>
+                <div class="bg-white p-6 rounded-xl shadow-md border border-slate-100 text-center">
+                    <div class="bg-green-100 w-16 h-16 rounded-full flex items-center justify-center mx-auto mb-6">
+                        <i data-lucide="play" class="text-green-600 w-8 h-8"></i>
+                    </div>
+                    <h4 class="font-bold mb-2">3. Container</h4>
+                    <p class="text-xs text-slate-500">"Membuka kardus dan mulai menggunakan isinya." (Aplikasi running)</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section: Perintah Dasar -->
+        <section id="perintah">
+            <div class="bg-slate-900 rounded-3xl p-8 md:p-12 text-white">
+                <h2 class="text-3xl font-bold mb-8">Praktek Langsung!</h2>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <p class="text-slate-400 mb-4 uppercase text-xs tracking-widest font-bold">Langkah 1: Ambil Image</p>
+                        <div class="bg-slate-800 p-4 rounded-lg font-mono text-blue-400 border border-slate-700">
+                            docker pull nginx
+                        </div>
+                    </div>
+                    <div>
+                        <p class="text-slate-400 mb-4 uppercase text-xs tracking-widest font-bold">Langkah 2: Jalankan</p>
+                        <div class="bg-slate-800 p-4 rounded-lg font-mono text-green-400 border border-slate-700">
+                            docker run -d -p 80:80 nginx
+                        </div>
+                    </div>
+                </div>
+                <div class="mt-8 text-center text-slate-500 text-xs">
+                    *Kunjungi <span class="underline">localhost:80</span> di browser setelah menjalankan perintah di atas.
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-white border-t border-slate-200 py-12">
+        <div class="max-w-6xl mx-auto px-4 text-center">
+            <p class="text-slate-500 text-sm">Materi Perkuliahan: Dasar-Dasar Cloud Computing & DevOps</p>
+        </div>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+</body>
+</html>
